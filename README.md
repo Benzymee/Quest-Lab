@@ -1,24 +1,22 @@
 # Quest Lab
 
-Quest Lab is a supervised RuneLite/Microbot plugin for quest assistance. It gives an AI or another local controller a read-only view of the game and carefully gated tools for supported actions.
+Quest Lab is a supervised RuneLite/Microbot plugin for quest assistance. It gives an AI or another local controller a live view of the game, plus carefully gated tools for supported actions.
 
 It is designed to reduce repetitive manual quest input while keeping verification, permissions, and human intervention in the loop.
 
 ## What it does
 
 - Reads quest state, location, inventory, dialogue, interfaces, NPCs, objects, and nearby items.
-- Runs single quests or an ordered, durable quest queue.
+- Runs individual quests or an ordered quest queue that can safely resume after a restart.
 - Uses Quest Helper steps when available.
 - Supports walking, dialogue, NPC/object interaction, item-on-NPC, item-on-object, item-on-item, pickup, digging, equipment, banking, and other guarded actions.
 - Handles interaction verbs such as `Pick-lock` when the live object exposes that option.
 - Verifies observable effects and reports `UNCONFIRMED` instead of pretending an action succeeded.
 - Detects stalls, repeated dialogue, interface loops, failed navigation, and lost ownership of the input driver.
-- Records quest runs, reports, recovery decisions, and learned history.
+- Records quest runs, reports, recovery decisions, and useful run history.
 - Provides a local token-protected HTTP/MCP bridge for compatible AI clients.
-- Uses the online OSRS Wiki RAG search service for `wiki_search`:
-  - RAG project: https://github.com/Benzymee/Offline-OSRS-WIKI-RAG
-  - https://osrs-wiki.benzymeshcwge.site
-  - https://benzymee.github.io/Offline-OSRS-WIKI-RAG/
+- Uses the [online OSRS Wiki RAG search service](https://osrs-wiki.benzymeshcwge.site) for `wiki_search`.
+- The RAG project and published wiki are maintained at [Offline-OSRS-WIKI-RAG](https://github.com/Benzymee/Offline-OSRS-WIKI-RAG).
 
 ## Important limitations
 
@@ -31,9 +29,9 @@ Unsupported or risky situations pause for intervention. Combat, spending, tradin
 This repository contains the Quest Lab source package rather than a complete Microbot client checkout.
 
 1. Check out a compatible Microbot-Hub source tree.
-2. Copy `src/main/java/net/runelite/client/plugins/microbot/local/bensquestlab/` into the same package path in Microbot-Hub.
-3. Copy the matching resource directory under `src/main/resources/`.
-4. Copy the tests under `src/test/java/` if you want to run the test suite.
+2. Copy the Quest Lab Java package under `src/main/java/` into the same package path in Microbot-Hub.
+3. Copy the matching Quest Lab resource directory under `src/main/resources/`.
+4. Copy the Quest Lab tests under `src/test/java/` if you want to run the test suite.
 5. Ensure the Microbot shared packages referenced by `shared-sources.txt` are available.
 6. Build the plugin using Microbot-Hub's per-plugin build task, for example:
 
@@ -61,7 +59,7 @@ It uses the worker's `/v1/search` route. The static GitHub Pages site is the pub
 ## Safety model
 
 - Action permissions are off by default.
-- Account identity and binding are checked before game actions.
+- The bound character is checked before game actions.
 - Only one controller may own game input at a time.
 - Uncertain actions are not blindly repeated.
 - The plugin never enters bank PINs or stores credentials in this repository.
@@ -79,7 +77,7 @@ The implementation is organized around small components:
 - `QuestLabMcp` and `QuestLabAgentBridge`: local tool interfaces
 - `QuestLabSafety`: account and risk controls
 
-Run tests from the complete Microbot-Hub checkout. A full repository build may fail because of unrelated plugins; use the per-plugin task when validating Quest Lab changes.
+Run tests from the complete Microbot-Hub checkout. If an unrelated plugin prevents a full-repository build, use the per-plugin task when validating Quest Lab changes.
 
 ## Attribution
 
