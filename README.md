@@ -16,6 +16,7 @@ It is designed to reduce repetitive manual quest input while keeping verificatio
 - Records quest runs, reports, recovery decisions, and learned history.
 - Provides a local token-protected HTTP/MCP bridge for compatible AI clients.
 - Uses the online OSRS Wiki RAG search service for `wiki_search`:
+  - RAG project: https://github.com/Benzymee/Offline-OSRS-WIKI-RAG
   - https://osrs-wiki.benzymeshcwge.site
   - https://benzymee.github.io/Offline-OSRS-WIKI-RAG/
 
@@ -55,7 +56,7 @@ The default endpoint is:
 https://osrs-wiki.benzymeshcwge.site
 ```
 
-It uses the worker's `/v1/search` route. The static GitHub Pages site is the published source corpus behind that worker.
+It uses the worker's `/v1/search` route. The static GitHub Pages site is the published source corpus behind that worker. See the [Offline OSRS Wiki RAG repository](https://github.com/Benzymee/Offline-OSRS-WIKI-RAG) for the corpus builder, local RAG tools, worker source, and deployment notes.
 
 ## Safety model
 
