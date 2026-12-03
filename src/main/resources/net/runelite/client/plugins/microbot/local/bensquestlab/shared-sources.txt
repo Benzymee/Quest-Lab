@@ -1,0 +1,8 @@
+net/runelite/client/plugins/microbot/local/bencommon/**
+!net/runelite/client/plugins/microbot/local/bencommon/BenzymeBotCursorPlugin.java
+!net/runelite/client/plugins/microbot/local/bencommon/BenzymeBotCursorPlugin.class
+net/runelite/client/plugins/microbot/local/benactionlog/**
+net/runelite/client/plugins/microbot/local/hubui/**
+net/runelite/client/plugins/microbot/local/banlog/**
+!net/runelite/client/plugins/microbot/local/banlog/BanDetectorPlugin.java
+!net/runelite/client/plugins/microbot/local/banlog/BanDetectorPlugin.class

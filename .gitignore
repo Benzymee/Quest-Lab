@@ -1,0 +1,26 @@
+# Build and IDE output
+build/
+.gradle/
+out/
+*.iml
+.idea/
+
+# RuneLite and local runtime data
+.runelite/
+logs/
+sessions/
+reports/
+*.log
+*.jsonl
+
+# Credentials and local configuration
+*.token
+*.secret
+*.key
+*.pem
+*.properties
+local-*
+
+# Archives and generated binaries
+*.jar
+*.zip
