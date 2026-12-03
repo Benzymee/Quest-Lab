@@ -44,7 +44,7 @@ This repository contains the Quest Lab source package rather than a complete Mic
   --offline
 ```
 
-Do not commit personal RuneLite folders, tokens, logs, account bindings, generated reports, or local build output.
+Runtime data and build artifacts should remain outside the repository. This includes RuneLite profiles, authentication tokens, logs, account bindings, generated reports, and local build output.
 
 ## Online wiki search
 
